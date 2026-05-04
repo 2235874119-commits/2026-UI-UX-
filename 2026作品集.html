@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026彭凤麟UI/UX设计师作品集</title>
+    <!-- 引入无衬线字体以增强极简现代感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* ================= 基础重置 ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* 平滑滚动 */
+        }
+
+        body {
+            font-family: 'MiSans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ================= 导航栏 (毛玻璃效果) ================= */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: rgba(5, 5, 5, 0);
+        }
+
+        nav.scrolled {
+            padding: 16px 5%;
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #a0a0a0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* ================= 个人简介区域 ================= */
+        .profile {
+            /* 统一上下间距为 80px */
+            padding: 80px 5% 80px; 
+        }
+
+        .profile-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+        }
+
+        .profile-header h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .profile-header p.location {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 32px;
+            letter-spacing: 2px;
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .profile-tags span {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #bbb;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background 0.3s ease;
+        }
+
+        .profile-tags span:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* 个人头像长方形占位 */
+        .profile-image-container {
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .profile-image-placeholder {
+            width: 100%;
+            aspect-ratio: 4 / 4;
+            border-radius: 12px;
+            background-image: url('项目/个人照片/Group 2053140703.png');
+            background-color: transparent;
+            background-size: cover;
+            background-position: center;
+            border: none;
+            box-shadow: none;
+        }
+
+        .resume-section {
+            margin-bottom: 50px;
+        }
+
+        .resume-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .resume-item {
+            margin-bottom: 40px;
+        }
+
+        .resume-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .resume-item-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #eee;
+        }
+
+        .resume-item-role {
+            font-size: 0.95rem;
+            color: #a0a0a0;
+            margin-bottom: 16px;
+        }
+
+        .resume-item-date {
+            font-size: 0.85rem;
+            color: #666;
+            font-family: monospace;
+        }
+
+        .resume-item p {
+            font-size: 0.95rem;
+            color: #888;
+            line-height: 1.7;
+        }
+
+        .resume-item ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .resume-item ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .resume-item ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #444;
+        }
+
+        /* ================= Hero 区域 ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.2s;
+            position: relative; 
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(to bottom, rgba(5, 5, 5, 0) 0%, #050505 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .unicorn-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: calc(100% + 80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ================= 作品展示区域 ================= */
+        .work {
+            /* 统一上下间距为 80px */
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+            margin-bottom: 60px;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .work {
+                padding: 60px 5%; 
+            }
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            cursor: pointer;
+        }
+
+        .card-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 12px;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: top;
+            background-repeat: no-repeat;
+            background-color: #1a1a1a;
+        }
+
+        .card-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 50%);
+            pointer-events: none;
+        }
+
+        .card:hover .card-image {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .card-info p {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        /* ================= About 区域 ================= */
+        .about {
+            /* 统一上下间距为 80px */
+            padding: 120px 5% 80px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .about-content p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: #a0a0a0;
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        /* ================= Footer (iOS 液态玻璃质感) ================= */
+        footer {
+            /* 统一上下间距为 80px */
+            padding: 10px 5% 60px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .email-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .email-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .email-glass-card {
+            /* iOS Liquid Glass Effect */
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 0.5px solid rgba(255, 255, 255, 0.15);
+            padding: 24px 60px;
+            border-radius: 100px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            box-shadow: 
+                0 4px 24px -1px rgba(0, 0, 0, 0.2),
+                inset 0 0 12px 0 rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .email-glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.4),
+                inset 0 0 20px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .email-glass-card a {
+            font-size: 1.3rem;
+            color: #fff;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: #333;
+            letter-spacing: 1.5px;
+            margin-top: 20px;
+        }
+
+        /* ================= 悬浮作品弹窗 (Modal) ================= */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            background: #0a0a0a;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            z-index: 2001;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(30px) scale(0.98);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: rgba(25, 25, 25, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .modal-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background: #000;
+        }
+        
+        .modal-scroll-area::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        .modal-scroll-area img {
+            width: 100%;
+            height: auto;
+            display: block; 
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">PORTFOLIO.</div>
+        <div class="nav-links">
+            <a href="#profile">简介</a>
+            <a href="#work">作品</a>
+            <a href="#about">关于</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="unicorn-bg" data-us-project="QZ6c2QBPt4eF756OyNYK"></div>
+    </header>
+
+    <section id="profile" class="profile">
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-image-container">
+                    <div class="profile-image-placeholder"></div>
+                </div>
+
+                <div class="profile-header">
+                    <h2>Hi! 我是<br>彭凤麟 Elie</h2>
+                    <p class="location">来自贵州</p>
+                </div>
+                
+                <div class="profile-tags">
+                    <span>思维独特</span>
+                    <span>强迫症患者</span>
+                    <span>工作狂</span>
+                    <span>活跃气氛</span>
+                    <span>形式感！</span>
+                    <span>追求商业与艺术中间值</span>
+                </div>
+
+                <div class="resume-section">
+                    <h3>About Me</h3>
+                    <p>擅长视觉设计，但不只局限于设计！</p>
+                    <p style="margin-top: 16px; color: #555; font-size: 0.85rem; font-family: monospace; letter-spacing: 1px;">
+                        SKILLS / AE · MI · SD · C4D · PS
+                    </p>
+                </div>
+            </div>
+
+            <div class="profile-main">
+                <div class="resume-section">
+                    <h3>教育经历</h3>
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <span class="resume-item-title">福州大学 <span style="font-size: 0.8em; color: #555; font-weight: normal;">/ 重点211</span></span>
+                            <span class="resume-item-date">2022/09 - 2026/06</span>
+                        </div>
+                        <div class="resume-item-role">产品设计 · 本科</div>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>项目经历</h3>
+
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <span class="resume-item-title">智谱AI | AutoGLM部门</span>
+                            <span class="resume-item-date">25/07 - 25/12</span>
+                        </div>
+                        <div class="resume-item-role">UI设计实习生</div>
+                        <ul>
+                            <li>参与AI工具/平台界面设计、页面迭代。</li>
+                            <li>搭建/维护组件库、统一设计规范。</li>
+                            <li>配合产品、前端输出高保真设计、标注、切图、走查。</li>
+                            <li>参与Web端、C端界面设计及H5响应式适配工作。</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <span class="resume-item-title">阿姨帮APP项目改版升级</span>
+                            <span class="resume-item-date">24/10 - 25/04</span>
+                        </div>
+                        <div class="resume-item-role">UI设计师</div>
+                        <ul>
+                            <li>参与并主导了阿姨帮APP产品8.2.1-9.2.1产品迭代升级。</li>
+                            <li>参与项目研讨与用户研究，绘制用户旅程图，协同产研团队制定设计策略；主导下单链路优化，完成筛选、下单等页面视觉与前端设计，输出原型并制定规范。</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <span class="resume-item-title">游戏项目运营</span>
+                            <span class="resume-item-date">25/04 - 25/05</span>
+                        </div>
+                        <div class="resume-item-role">UI设计师 / 视觉设计</div>
+                        <ul>
+                            <li>主导提出游戏的基础玩法的设定，确定大致风格方向并绘制活动与游戏效果产出。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="work">
+        <div class="section-title">Selected Works</div>
+        <div class="grid">
+            <div class="card" onclick="openModal(1)">
+                <div class="card-image" style="background-image: url('项目/作品封面/作品1.jpg');"></div>
+                <div class="card-info">
+                    <h3>AutoGLM Web体验优化</h3>
+                    <p>UI设计 / 视觉设计 / 2025</p>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openModal(2)">
+                <div class="card-image" style="background-image: url('项目/作品封面/作品2.jpg');"></div>
+                <div class="card-info">
+                    <h3>AutoGLM 移动端体验优化</h3>
+                    <p>UI设计 / 用户体验优化 / 2025</p>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openModal(3)">
+                <div class="card-image" style="background-image: url('项目/作品封面/作品3.jpg');"></div>
+                <div class="card-info">
+                    <h3>阿姨帮项目优化</h3>
+                    <p>UX/UI设计 / 用户体验优化 / 2024</p>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openModal(4)">
+                <div class="card-image" style="background-image: url('项目/作品封面/作品4.jpg');"></div>
+                <div class="card-info">
+                    <h3>AIGC助力运营</h3>
+                    <p>视觉设计 / 运营活动 / 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2>化繁为简</h2>
+            <p>我相信最好的设计是感受不到设计的存在。通过消除多余的噪音，让内容本身发声。在过去的时间中，我一直致力于探索留白、排版与交互的最佳平衡。</p>
+            <p>如果你对我作品感兴趣，欢迎随时与我交流。</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="email-container">
+            <p class="email-label">Email</p>
+            <div class="email-glass-card" onclick="window.location.href='mailto:your.email@example.com'">
+                <a href="mailto:your.email@example.com">2235874119@qq.com</a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy;  2026 Collection of Peng Fenglin's Works. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+    
+    <script type="text/javascript">!function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.11/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();</script>
+    
+    <div id="work-modal" class="modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div class="modal-scroll-area" id="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(projectId) {
+            const modal = document.getElementById('work-modal');
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = '';
+            let imageList = [];
+            const getImages = (start, end, ext = '.jpg') => {
+                let arr = [];
+                for(let i = start; i <= end; i++) {
+                    arr.push(i + ext);
+                }
+                return arr;
+            };
+
+            if (projectId === 1) {
+                imageList = getImages(5, 11);
+            } else if (projectId === 2) {
+                imageList = getImages(12, 19);
+            } else if (projectId === 3) {
+                imageList = getImages(20, 44);
+            } else if (projectId === 4) {
+                imageList = getImages(45, 53);
+            }
+            
+            let htmlContent = '';
+            imageList.forEach(imgName => {
+                const path = `项目/作品${projectId}/${imgName}`;
+                htmlContent += `<img src="${path}" alt="作品详情" onerror="this.onerror=null; this.parentElement.innerHTML+='<div style=\\'padding:50px; text-align:center; color:#666; font-size:14px;\\'>未找到图片：${path}</div>'; this.style.display='none';">`;
+            });
+            
+            modalBody.innerHTML = htmlContent;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('work-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>
